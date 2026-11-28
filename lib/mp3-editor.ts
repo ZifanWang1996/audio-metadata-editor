@@ -18,6 +18,25 @@ export class Mp3Error extends Error {
 
 const MAX_TAG = 32 * 1024 * 1024;
 const MAX_COVER = 16 * 1024 * 1024;
+// https://id3.org/ID3v1 — a standard trailer can coexist with a leading ID3v2 tag.
+const legacyText = { title: 3, artist: 33, album: 63 } as const;
+function legacyTrack(trailer: Uint8Array) {
+  return trailer[125] === 0 ? trailer[126] : 0;
+}
+function updateLegacy(trailer: Uint8Array<ArrayBuffer>, edited: Field[]) {
+  const next = trailer.slice();
+  // ID3v2 holds the full replacement; clear the old duplicate so it cannot
+  // reappear in players that fall back to ID3v1 (including after a removal).
+  for (const field of edited) {
+    if (field === 'track') {
+      if (legacyTrack(trailer)) next[126] = 0;
+    } else {
+      const start = legacyText[field];
+      next.fill(0, start, start + 30);
+    }
+  }
+  return next;
+}
 const utf8 = new TextEncoder();
 const ascii = (data: Uint8Array) => String.fromCharCode(...data);
 const bytes = async (file: Blob, start: number, end: number) => new Uint8Array(await file.slice(start, end).arrayBuffer());
@@ -100,13 +119,14 @@ async function inspect(file: Blob) {
   const { format, native, common } = parsed;
   if (!found && first?.length !== 0) throw new Mp3Error(first || tagged || format.codec?.includes('Layer 3') ? 'damaged' : 'notMp3');
   if (format.container !== 'MPEG' || !format.codec?.includes('Layer 3')) throw new Mp3Error(found ? 'damaged' : 'notMp3');
-  const tail = await bytes(file, Math.max(0, file.size - 192), file.size);
+  const tail = await bytes(file, Math.max(offset, file.size - 355), file.size);
   const v1 = has(tail, tail.length - 128, 'TAG');
   const tailEnd = tail.length - (v1 ? 128 : 0);
-  const alternate = v1 || has(tail, tailEnd - 32, 'APETAGEX') || has(tail, tailEnd - 10, '3DI') || has(tail, tailEnd - 9, 'LYRICS200') || has(tail, tailEnd - 9, 'LYRICSEND');
+  const alternate = (v1 && has(tail, tailEnd - 227, 'TAG+')) || has(tail, tailEnd - 32, 'APETAGEX') || has(tail, tailEnd - 10, '3DI') || has(tail, tailEnd - 9, 'LYRICS200') || has(tail, tailEnd - 9, 'LYRICSEND');
+  const legacy = v1 ? tail.subarray(tailEnd) : null;
   const versions = [...new Set([...(tagged ? [`ID3v2.${version}`] : []), ...(format.tagTypes ?? []), ...(v1 ? ['ID3v1'] : [])])];
   let viewOnly: Track['viewOnly'] = ![3,4].includes(version) || (tagged && (head[4] !== 0 || head[5] !== 0)) ? 'specialTag' : null;
-  if (alternate || versions.some(type => type !== `ID3v2.${version}`)) viewOnly = 'legacyTag';
+  if (alternate || versions.some(type => type !== `ID3v2.${version}` && !(type === 'ID3v1' && legacy))) viewOnly = 'legacyTag';
   if (!first?.length) viewOnly ??= 'unusualAudio';
   let frames: ReturnType<typeof tagFrames>['frames'] = [];
   if (tagged && !viewOnly) {
@@ -119,10 +139,12 @@ async function inspect(file: Blob) {
   const values = Object.fromEntries(fields.map(field => {
     const raw = modern.filter(t => t.id === ids[field]).flatMap(t => typeof t.value === 'string' ? t.value.split('\0').filter(Boolean) : []);
     const fallback = field === 'artist' ? common.artists ?? (common.artist ? [common.artist] : []) : field === 'track' ? (common.track.no == null ? [] : [`${common.track.no}${common.track.of != null ? `/${common.track.of}` : ''}`]) : common[field] ? [common[field]] : [];
-    return [field, raw.length ? raw : fallback];
+    // ID3v1.0 uses both of the would-be track bytes for its comment.
+    const track = legacy && !viewOnly && field === 'track' ? legacyTrack(legacy) : null;
+    return [field, raw.length ? raw : track === null ? fallback : track ? [String(track)] : []];
   })) as TagValues;
   const artwork = picture ? { mime: imageMime(picture.data) ?? (/^image\/(gif|bmp|webp)$/.test(picture.format) ? picture.format : 'application/octet-stream'), data: Uint8Array.from(picture.data) } : null;
-  return { values, versions, artwork, viewOnly, frames, offset, version };
+  return { values, versions, artwork, viewOnly, frames, offset, version, legacy };
 }
 export async function readTrack(blob: Blob): Promise<Track> {
   const { values, versions, artwork, viewOnly } = await inspect(blob);
@@ -191,8 +213,9 @@ export async function writeCheckedCopy(file: Blob, operations: Operations, cover
   if (len > MAX_TAG) throw new Mp3Error('coverTooLarge');
   const header = Uint8Array.of(0x49, 0x44, 0x33, source.version, 0, 0, 0, 0, 0, 0);
   putSize(header, 6, len, 7);
-  const audio = file.slice(source.offset);
-  const blob = new Blob([...(len ? [header, ...partList] : []), audio], { type: 'audio/mpeg' });
+  const audio = file.slice(source.offset, file.size - (source.legacy?.length ?? 0));
+  const legacy = source.legacy ? updateLegacy(source.legacy, usedFields) : null;
+  const blob = new Blob([...(len ? [header, ...partList] : []), audio, ...(legacy ? [legacy] : [])], { type: 'audio/mpeg' });
   onVerify?.();
   try {
     const result = await inspect(blob);
@@ -205,7 +228,8 @@ export async function writeCheckedCopy(file: Blob, operations: Operations, cover
     }
     if (cover?.kind === 'set' && (result.frames.filter(f => f.id === 'APIC').length !== 1 || !result.frames.some(isFront) || !result.artwork || result.artwork.mime !== cover.art.mime || !equal(result.artwork.data, cover.art.data))) throw new Error();
     if (cover?.kind === 'remove' && result.frames.some(f => f.id === 'APIC')) throw new Error();
-    if (blob.size - result.offset !== audio.size) throw new Error();
+    if (legacy ? !result.legacy || !equal(legacy, result.legacy) : result.legacy) throw new Error();
+    if (blob.size - result.offset - (result.legacy?.length ?? 0) !== audio.size) throw new Error();
     for (let at = 0; at < audio.size; at += 1024 * 1024) {
       const end = Math.min(audio.size, at + 1024 * 1024);
       const [original, copied] = await Promise.all([bytes(audio, at, end), bytes(blob, result.offset + at, result.offset + end)]);

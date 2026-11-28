@@ -32,7 +32,7 @@ export default function PricingPage({ route, config, content }: NativeRouteProps
                 const action = cta(plan.id);
                 return <article className={`plan-card paid ${annual ? 'annual' : 'monthly'}`} key={plan.id}>
                   <div className="plan-name"><h3>{plan.name}</h3>{monthly.most_popular && <span>{t.recommendedPlan}</span>}</div>
-                  <p><strong className="price">{usd(annual ? plan.price_usd / 12 : plan.intro_offer?.price_usd ?? plan.price_usd)}</strong>{' '}{annual ? t.perMonth : t.firstMonth}{!annual && <> <del>{usd(plan.price_usd)}</del></>}</p>
+                  <p className="plan-amount"><strong className="price">{usd(annual ? plan.price_usd / 12 : plan.intro_offer?.price_usd ?? plan.price_usd)}</strong>{!annual && plan.intro_offer && <del>{usd(plan.price_usd)}</del>}<span>{!annual && plan.intro_offer ? t.firstMonth : t.perMonth}</span></p>
                   <p>{annual ? t.annualCharge.replace('{price}', usd(plan.price_usd)).replace('{savings}', String(saved)) : t.monthlyCharge.replace('{price}', usd(plan.price_usd))}</p>
                   <ul>{plan.entitlements.map(e => <li key={e}>{e}</li>)}</ul>
                   {action && <a className="control primary" href={`/api/pay/checkout?plan=${plan.id}`} data-shipsite-checkout data-product={plan.id}>{action.label}</a>}

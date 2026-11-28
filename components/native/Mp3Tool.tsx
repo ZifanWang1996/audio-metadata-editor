@@ -65,6 +65,8 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
   const targets = rows.filter(row => row.selected && row.track && !row.track.viewOnly);
   const focused = rows.find(row => row.id === active) ?? rows.find(row => row.track);
   const editable = rows.some(row => row.track && !row.track.viewOnly);
+  const reading = progress?.phase === 'reading';
+  const lockFields = busy && !reading;
   const ready = targets.length > 0 && changeCount > 0 && !busy && !readingCover;
   const undo = () => { setValues(empty); setRemoves({}); setCover(undefined); setCoverError(undefined); };
   const cancel = () => {
@@ -80,7 +82,7 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
     const token = ++batch.current;
     const next = files.map((file, i) => ({ id: i === 0 && replaceId !== undefined ? replaceId : ++sequence.current, file, selected: false }));
     setNotice('');
-    if (replaceId === undefined) { setRows(next); setActive(undefined); undo(); }
+    if (replaceId === undefined) { setRows(next); setActive(undefined); if (rows.length) undo(); }
     else setRows(current => current.map(row => row.id === replaceId ? next[0] : row));
     setProgress({ phase: 'reading', done: 0, total: next.length });
     for (const [i, row] of next.entries()) {
@@ -139,8 +141,8 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
   function fieldInput(field: Field) {
     return <div className="field-group" key={field}>
       <label htmlFor={`edit-${field}`}>{t[field]}</label>
-      <div className="field-row"><input ref={field === 'album' ? albumInput : undefined} className="field" id={`edit-${field}`} data-input={field} name={field} value={values[field]} disabled={busy || !!removes[field]} onChange={e => setValues({ ...values, [field]: e.target.value })} maxLength={1024} />
-      <label className="check"><input type="checkbox" checked={!!removes[field]} disabled={busy} onChange={e => setRemoves({ ...removes, [field]: e.target.checked })} aria-label={`${t.remove} ${t[field]}`} />{t.remove}</label></div>
+      <div className="field-row"><input ref={field === 'album' ? albumInput : undefined} className="field" id={`edit-${field}`} data-tool-input={field} name={field} value={values[field]} disabled={lockFields || !!removes[field]} onChange={e => setValues({ ...values, [field]: e.target.value })} maxLength={1024} />
+      <label className="check"><input type="checkbox" checked={!!removes[field]} disabled={lockFields} onChange={e => setRemoves({ ...removes, [field]: e.target.checked })} aria-label={`${t.remove} ${t[field]}`} />{t.remove}</label></div>
     </div>;
   }
 
@@ -148,7 +150,7 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
   return <article id="tool" className="editor-card" data-tool="edit" data-tool-id="edit" data-capability="edit" data-operation="edit" data-state={progress?.phase ?? (rows.some(r => r.copy) ? 'verified' : editable ? 'editing' : rows.length ? 'invalid' : 'empty')}>
     <h2>{editable ? t.tagsReady : title}</h2>
     <div className={`drop${drag ? ' drag-over' : ''}`} onDragOver={event => { event.preventDefault(); if (!busy) setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={event => { event.preventDefault(); setDrag(false); void open(Array.from(event.dataTransfer.files)); }}>
-      <strong>{t.drop}</strong><label className="control secondary pick" aria-disabled={busy || readingCover || undefined}>{t.choose}<input ref={chooser} id="tracks" name="tracks" data-input="tracks" type="file" multiple accept=".mp3,audio/mpeg" disabled={busy || readingCover} onChange={choose} aria-label={t.choose} /></label>
+      <strong>{t.drop}</strong><label className="control secondary pick" aria-disabled={busy || readingCover || undefined}>{t.choose}<input ref={chooser} id="tracks" name="tracks" data-tool-input="tracks" type="file" multiple accept=".mp3,audio/mpeg" disabled={busy || readingCover} onChange={choose} aria-label={t.choose} /></label>
     </div>
     {!rows.length && hint && <p className="editor-hint">{hint}</p>}
     {progress && <div className="job-progress stage" role="status"><strong>{status}</strong><span>{progress.done} / {progress.total} {t.complete}</span><progress aria-label={status} max={progress.total} value={progress.done} /><button className="quiet" type="button" onClick={cancel}>{t.cancel}</button></div>}
@@ -163,26 +165,27 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
       {row.saveError && <p role="status" className="file-error">{errorText(row.saveError)}</p>}
       </li>)}
     </ul>}
-    {(editable || focused?.track) && <div className="two stage">
-      {editable && <section className="edit-controls">
+    <div className="two stage">
+      <section className="edit-controls">
         {fieldInput('album')}
         <details><summary>{t.moreFields}</summary>
           {fields.filter(field => field !== 'album').map(fieldInput)}
-          <div className="field-group"><label htmlFor="edit-cover">{t.cover}</label><input className="field" data-input="cover" id="edit-cover" name="cover" type="file" accept="image/jpeg,image/png" disabled={busy || readingCover} onChange={loadCover} />
+          <div className="field-group"><label htmlFor="edit-cover">{t.cover}</label><input className="field" data-tool-input="cover" id="edit-cover" name="cover" type="file" accept="image/jpeg,image/png" disabled={lockFields || readingCover} onChange={loadCover} />
           <label className="check"><input type="checkbox" checked={cover?.kind === 'remove'} disabled={busy || readingCover} onChange={e => setCover(e.target.checked ? { kind: 'remove' } : undefined)} />{t.removeCover}</label>
           {cover?.kind === 'set' && <p>{t.setCover}</p>}{coverError && <p role="alert">{errorText(coverError)}</p>}</div>
         </details>
-        {!!changeCount && <div className="pending"><span>{changeCount} {t.pending}</span><button className="quiet" type="button" onClick={undo} disabled={busy || readingCover}>{t.undo}</button></div>}
-      </section>}
+        {!!changeCount && <div className="pending"><span>{changeCount} {t.pending}</span><button className="quiet" type="button" onClick={undo} disabled={lockFields || readingCover}>{t.undo}</button></div>}
+      </section>
       {focused?.track && <section className="face" id="track-preview"><h3>{focused.file.name}</h3>
         <dl className="diff">{fields.map(field => {
           const op = focused.selected ? operations[field] : undefined;
           return <div key={field}><dt>{t[field]}</dt><dd>{focused.track?.values[field].join('; ') || t.missing}</dd><dd>{op ? (op.kind === 'remove' ? t.removed : op.value) : t.kept}</dd></div>;
         })}<div><dt>{t.cover}</dt><dd>{focused.track.artwork ? <Cover art={focused.track.artwork} t={t} /> : t.missing}</dd><dd>{focused.selected && cover ? (cover.kind === 'remove' ? t.removed : <Cover art={cover.art} t={t} />) : t.kept}</dd></div></dl>
         <p className="supporting">{t.otherKept}</p>
+        {focused.selected && focused.track.versions.includes('ID3v1') && fields.some(field => operations[field]) && <p className="supporting">{t.legacyEdits}</p>}
       </section>}
-    </div>}
-    <div className="save-row"><button className="control primary" type="button" data-tool-primary aria-disabled={!ready} onClick={save}>{busy ? status : ready ? t.save : !rows.length || !editable ? t.waiting : t.needsEdit}</button></div>
+    </div>
+    <div className="save-row"><button className="control primary" type="button" data-tool-primary data-jtbd-action aria-disabled={!ready} onClick={save}>{busy ? status : ready ? t.save : !rows.length || !editable ? t.waiting : t.needsEdit}</button></div>
     {rows.map(row => row.copy && <Receipt key={row.id} file={row.file} copy={row.copy} t={t} />)}
   </article>;
 }

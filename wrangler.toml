@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-644c1c8b-321-audio-metadata.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "shipsite-644c1c8b-audio-metadata-preview"
+database_id = "65668382-29f8-4b34-ad74-bcd5a31c3ccb"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "shipsite-644c1c8b-audio-metadata-production"
+database_id = "b0992a58-39bc-46b1-a86a-6423ecc7d2be"

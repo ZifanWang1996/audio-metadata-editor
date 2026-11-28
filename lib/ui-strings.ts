@@ -41,6 +41,7 @@ const primary = {
   fileError: 'File could not be read', notMp3: 'This file does not contain MP3 audio. Choose a playable MP3 instead.',
   damaged: 'This MP3 may be damaged. Choose another copy of this track.',
   specialTag: 'These tag settings cannot be rewritten safely. You can still inspect the tags.',
+  legacyEdits: 'Changing a field also clears its old ID3v1 value in the copy. Other ID3v1 fields stay as they are.',
   legacyTag: 'This file contains legacy tags that cannot be rewritten safely.',
   unusualAudio: 'This MP3 has an unusual structure. You can inspect it but cannot save a checked copy.',
   verifyFailed: 'A checked copy could not be made. Your original has not changed.',
