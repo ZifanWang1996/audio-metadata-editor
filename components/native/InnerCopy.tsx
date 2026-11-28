@@ -1,0 +1,1 @@
+export function Copy({text}:{text:string}) {return <>{text.split(/\n\s*\n/).filter(Boolean).map((line,i)=><p key={i}>{line.split(/(\[[^\]]+\]\((?:\/[^)]*|https?:[^)]+)\))/g).map((part,j)=>{const link=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);return link?<a key={j} href={link[2]}>{link[1]}</a>:part;})}</p>)}</>}

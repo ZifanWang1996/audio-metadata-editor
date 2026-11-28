@@ -1,0 +1,61 @@
+{
+  "price_display": {
+    "default_billing": "month"
+  },
+  "tiers": [
+    {
+      "id": "free",
+      "name": "Free",
+      "price_usd": 0,
+      "billing_period": "none",
+      "entitlements": [
+        "Edit MP3 tags and cover art",
+        "Preview batch changes and export edited copies without an account"
+      ],
+      "limits": {
+        "saved_presets": 0,
+        "preset_runs_per_month": 0,
+        "batch_checks_per_month": 0,
+        "metered_units_per_month": 0
+      }
+    },
+    {
+      "id": "organizer",
+      "name": "Organizer",
+      "price_usd": 4.99,
+      "billing_period": "month",
+      "entitlements": [
+        "Save up to 10 editing presets",
+        "Apply presets to up to 60 batches per month",
+        "Check up to 60 batches per month for missing tags"
+      ],
+      "limits": {
+        "saved_presets": 10,
+        "preset_runs_per_month": 60,
+        "batch_checks_per_month": 60
+      },
+      "most_popular": true,
+      "intro_offer": {
+        "kind": "first_period_price",
+        "price_usd": 2.5,
+        "label": "$2.50 for your first month for new customers"
+      }
+    },
+    {
+      "id": "organizer-year",
+      "name": "Organizer",
+      "price_usd": 44.95,
+      "billing_period": "year",
+      "entitlements": [
+        "Save up to 10 editing presets",
+        "Apply presets to up to 60 batches per month",
+        "Check up to 60 batches per month for missing tags"
+      ],
+      "limits": {
+        "saved_presets": 10,
+        "preset_runs_per_month": 60,
+        "batch_checks_per_month": 60
+      }
+    }
+  ]
+}

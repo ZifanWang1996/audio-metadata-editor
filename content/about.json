@@ -1,0 +1,48 @@
+{
+  "title": "About Audio Metadata Editor",
+  "description": "See how Audio Metadata Editor prepares MP3 copies and what it leaves unchanged.",
+  "h1": "About Audio Metadata Editor",
+  "heroText": "Audio Metadata Editor is for people who want to tidy the labels on their own music or recordings before handing them off or adding them to a library.",
+  "ctas": [
+    {
+      "label": "Edit MP3 tags",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From tags to copy",
+      "body": "Your browser reads ID3 tags and cover art from local MP3s. For batch editing, it previews changes by track and reads back each tagged copy before download, preserving the original file and audio bytes."
+    },
+    {
+      "id": "scope",
+      "title": "What stays out",
+      "body": "The editor does not infer the artist from the file name or identify a track from its sound."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs it",
+      "body": "This is an independent site run by its owner. [Write to the owner](/contact/) with a question or suggestion."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

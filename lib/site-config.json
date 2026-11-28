@@ -1,0 +1,883 @@
+{
+  "title": "Audio Metadata Editor",
+  "description": "Edit MP3 tags and cover art in your browser, preview changes across tracks, and download tagged copies without changing the originals.",
+  "brandName": "Audio Metadata Editor",
+  "domain": "audio-metadata-editor.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Audio Metadata Editor | Edit MP3 Tags Online Free",
+      "description": "Use Audio Metadata Editor to fix MP3 tags for free. Preview each track’s changes and download checked copies without uploading your music.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Editor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ceba4d328b4876ea2db4c6b6feb44f40549ccf8b25ab83a28e1e24fb51e42503",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Audio Metadata Editor Pricing",
+      "description": "Audio Metadata Editor pricing for occasional MP3 edits or recurring library work. Compare Free and Organizer before you subscribe.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "40bb065625263daf9404e1c925d25dab9f973b5b8283c347d61e802323997a94",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:efee881edee9d22569686ba51d7de0deef366fc731d661d5d5f6dfbdd5b7333b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Audio Metadata Editor",
+      "description": "See how Audio Metadata Editor prepares MP3 copies and what it leaves unchanged.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e28c2ffd08783b3e48879dc29127645663a2d64c228bdf5d918612afd1915884",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:05c9d4bd4bbfaab6b10538dddcede9899b8a05a5614bf81c14fef74384d0159c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Audio Metadata Editor Privacy",
+      "description": "See what stays on your device and what information is used for subscriptions and support.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "64f8382ec03bc1543e1eba7d9f0f10900c0571e07d829d0d5afcc858bf6230bc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d51ea208c34052aec7c1ad7ae40caf216f7c5d4e11b42c582b6357599319be50",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Audio Metadata Editor Terms and Billing",
+      "description": "Read the terms for editing MP3s and managing an Organizer subscription.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms and billing",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9f8ecfe2ecce01add8be57d681e81025c3073c484d3be3171116d975018cee9b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fd1fb681f1c8856453bc4ae1ee7da7ec4cd9a7ca0cc6ae61422aac79ab939039",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Audio Metadata Editor | Contact",
+      "description": "Send the site owner a message about an MP3 edit, a feature request, billing, or privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Audio Metadata Editor | Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7bc3f0980306fba56e15aa878012284dd62f91848ab77802d14f15b86e738c99",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d8e32b3a164dfa260559bfee68c9f272dc0834664480e4916698e9f6a8a2f9bf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Editor",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#e3ecab",
+    "surface": "#fafbf5",
+    "text": "#182b23",
+    "accent": "#22573f",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#e3ecab",
+      "surface": "#fafbf5",
+      "text": "#182b23",
+      "accent": "#22573f",
+      "secondary": "#526657",
+      "gradient": {
+        "angle": 150,
+        "from": "#ccda9e",
+        "to": "#a9bf8b"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Space Grotesk', sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Put your album back together",
+      "lede": "Fix album tags across selected MP3s and download checked copies without changing the originals."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "专辑合页，原值与拟写入值成对",
+              "source": "tool",
+              "capability": "edit"
+            },
+            {
+              "type": "group",
+              "variant": "折叠的复用与核查",
+              "children": [
+                {
+                  "type": "tool",
+                  "capability": "reuse"
+                },
+                {
+                  "type": "tool",
+                  "capability": "missing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "how-tags-work"
+        },
+        {
+          "type": "table",
+          "source": "batch-preview"
+        },
+        {
+          "type": "prose",
+          "source": "export-and-limits"
+        },
+        {
+          "type": "steps",
+          "source": "player-check"
+        },
+        {
+          "type": "prose",
+          "source": "prepare-a-library"
+        },
+        {
+          "type": "prose",
+          "source": "repeat-work"
+        },
+        {
+          "type": "prose",
+          "source": "site-details"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "ownership"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "billing-data"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "device"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "files"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "payment-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "variant": "working contact form and live delivery status",
+            "source": "message-details"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "edit",
+      "title": "Edit MP3 tags",
+      "jtbd": "Read tags and cover art from local MP3s, preview selected field and artwork changes per track, and download read-back-verified MP3 copies preserving unedited frames, original files and audio bytes.",
+      "inputs": [
+        {
+          "id": "tracks",
+          "kind": "file",
+          "label": "Choose MP3s",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "3–5 minute MP3 album tracks, 4–12 MB each"
+          }
+        },
+        {
+          "id": "album",
+          "kind": "text",
+          "label": "Album"
+        },
+        {
+          "id": "cover",
+          "kind": "file",
+          "label": "Replacement cover art",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "Square JPEG or PNG album cover, 300–1500 pixels"
+          }
+        }
+      ],
+      "output": {
+        "label": "Checked copies",
+        "description": "Per-track current and proposed tags, followed by a persistent read-back receipt and a downloadable MP3 only on a byte-preserving match."
+      },
+      "acceptance": [
+        {
+          "id": "album-copy",
+          "given": {
+            "album": "Room Sessions"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Room Sessions"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-receipt]",
+              "attr": "data-state",
+              "value": "verified",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-receipt]",
+              "contains": "Room Sessions"
+            },
+            {
+              "do": "download",
+              "target": "Download checked copy",
+              "minBytes": 216,
+              "type": "mp3"
+            }
+          ],
+          "files": {
+            "tracks": {
+              "name": "Room.mp3",
+              "mimeType": "audio/mpeg",
+              "base64": "/+MYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+MYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+MYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            },
+            "cover": {
+              "name": "Cover.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j2ioAAAAASUVORK5CYII="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Media, artwork and scanned values stay on your device."
+    },
+    {
+      "id": "reuse",
+      "title": "Saved field operations",
+      "jtbd": "Save named field operations as authorized presets and apply one to selected local MP3s to produce a per-track preview of changes for the next batch.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Preset name",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Preset preview",
+        "description": "Named operations and each selected track’s proposed value; requires an authorized Organizer session."
+      },
+      "acceptance": [
+        {
+          "id": "named-album",
+          "given": {
+            "name": "Room release"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Room.mp3"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Save field operations"
+            },
+            {
+              "do": "select",
+              "target": "[data-saved-presets]",
+              "value": "Room release"
+            },
+            {
+              "do": "click",
+              "target": "Apply to selected tracks"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-preset-preview]",
+              "contains": "Room Sessions"
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "edit",
+              "acceptanceId": "album-copy"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only confirmed operations and the preset name are stored after server authorization. Files are never sent."
+    },
+    {
+      "id": "missing",
+      "title": "Required fields",
+      "jtbd": "Check a selected local MP3 batch against the user's required tag fields and list the missing fields by track after subscription authorization.",
+      "inputs": [
+        {
+          "id": "required-field",
+          "kind": "select",
+          "label": "Required field",
+          "options": [
+            {
+              "value": "artist",
+              "label": "Artist"
+            },
+            {
+              "value": "title",
+              "label": "Track title"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Missing fields by track",
+        "description": "Names the selected file and each absent required field, after server entitlement and allowance checks."
+      },
+      "acceptance": [
+        {
+          "id": "absent-artist",
+          "given": {
+            "required-field": "artist"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Room.mp3"
+            },
+            {
+              "kind": "contains",
+              "value": "Artist"
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "edit",
+              "acceptanceId": "album-copy"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The server authorizes one check. Required fields are tested locally."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Read tags and cover art from local MP3s, preview selected field and artwork changes per track, and download read-back-verified MP3 copies preserving unedited frames, original files and audio bytes.",
+      "Save named field operations as authorized presets and apply one to selected local MP3s to produce a per-track preview of changes for the next batch.",
+      "Check a selected local MP3 batch against the user's required tag fields and list the missing fields by track after subscription authorization."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "648c86aa2b38a4056f3de4cbf3fca3a1d10ae89065b8ef17074ef07f17bf17a3",
+  "assetPlan": [
+    {
+      "path": "/images/album-insert.png",
+      "subject": "An unfolded album booklet",
+      "purpose": "",
+      "alt": "An open album booklet",
+      "source": "https://images.pexels.com/photos/5701205/pexels-photo-5701205.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-cd-5701205/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Shallow horizontal detail adjoining the picker, no simulated tag values"
+    },
+    {
+      "path": "/images/disc-case.png",
+      "subject": "CD in its case",
+      "purpose": "",
+      "alt": "Compact disc and case",
+      "source": "https://images.pexels.com/photos/93388/pexels-photo-93388.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-compact-disc-93388/",
+      "license": "pexels-license",
+      "attribution": "500photos.com via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-tags-work",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Close crop of case edges beside tag explanation"
+    },
+    {
+      "path": "/images/portable.png",
+      "subject": "Portable music player",
+      "purpose": "",
+      "alt": "Portable music player",
+      "source": "https://images.pexels.com/photos/3194469/pexels-photo-3194469.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-earphones-beside-orange-music-player-3194469/",
+      "license": "pexels-license",
+      "attribution": "Tom Swinnen via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "player-check",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small full-object plate beside checking steps; no simulated readings"
+    },
+    {
+      "path": "/images/disc-shelf.png",
+      "subject": "Collection of compact discs",
+      "purpose": "",
+      "alt": "Compact discs arranged on shelves",
+      "source": "https://images.pexels.com/photos/14466502/pexels-photo-14466502.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/cds-out-of-cases-14466502/",
+      "license": "pexels-license",
+      "attribution": "Arturo A via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "prepare-a-library",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide shelf detail with spines running across the reading measure"
+    },
+    {
+      "path": "/images/entities/save-named-field-operations-for-later.svg",
+      "subject": "Save named field operations for later",
+      "purpose": "",
+      "alt": "Save named field operations for later",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "save-named-field-operations-for-later",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apply-a-preset-and-preview-changes-per-track.svg",
+      "subject": "Apply a preset and preview changes per track",
+      "purpose": "",
+      "alt": "Apply a preset and preview changes per track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apply-a-preset-and-preview-changes-per-track",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/list-missing-required-fields-by-track.svg",
+      "subject": "List missing required fields by track",
+      "purpose": "",
+      "alt": "List missing required fields by track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "list-missing-required-fields-by-track",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#E3ECAB;--surface:#FAFBF5;--text:#182B23;--accent:#22573F;--secondary:#526657;--edge:clamp(16px,4vw,32px)}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--surface);font:17px/1.55 'Public Sans',sans-serif}.wrap{width:min(100%,1200px);margin-inline:auto;padding-inline:var(--edge)}h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;text-wrap:balance}h1{font-size:clamp(42px,5vw,72px)}h2{font-size:36px}h3{font-size:24px}p,li{max-width:72ch;text-wrap:pretty}button,.btn{min-height:48px;padding:8px 20px;border-radius:6px;font:inherit;cursor:pointer}.primary{background:var(--accent);color:white;border:0}.primary:hover{background:#17432e}.primary:active{background:#0c311f;transform:translateY(2px)}.primary[aria-disabled=true],button:disabled{background:#b7c8bb;color:#304c3c}:focus-visible{outline:3px solid #182b23;outline-offset:3px}.drop{border:2px dashed #526657}.drop.drag-over{border-style:solid;background:#e3ecab}input,select,textarea{font:inherit;accent-color:var(--accent)}input:not([type=checkbox]),select,textarea{max-width:100%;border:2px solid #526657;border-radius:4px;background:white;color:var(--text);padding:10px}button,input,select{transition:background-color 150ms,transform 150ms}input:hover,select:hover{outline:2px solid #22573f}small{font-size:14px}a{color:inherit;text-underline-offset:.16em}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "edit",
+      "reuse",
+      "missing"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/album-insert.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Editor",
+      "links": [
+        {
+          "label": "Editor",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms and billing",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "This is an independent site run by its owner."
+}
