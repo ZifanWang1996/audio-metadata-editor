@@ -17,7 +17,7 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  billingInterval: 'Billing interval', monthly: 'Monthly', yearly: 'Yearly', recommendedPlan: 'Recommended',
+  billingInterval: 'Billing interval', monthly: 'Monthly', yearly: 'Yearly', recommendedPlan: 'Recommended', comingSoon: 'Coming soon',
   perMonth: 'per month', firstMonth: 'first month for eligible new customers',
   monthlyCharge: 'Then {price}/month, billed monthly until canceled.',
   annualCharge: 'Billed {price} yearly until canceled. Save {savings}% compared with regular monthly billing.',

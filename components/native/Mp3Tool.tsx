@@ -31,9 +31,11 @@ function Cover({ art, t }: { art?: Artwork | null; t: UiStrings }) {
 function Receipt({ file, copy, t }: { file: File; copy: CheckedCopy; t: UiStrings }) {
   const url = useBlobUrl(copy.blob);
   return <section className="receipt" data-receipt data-tool-output data-state="verified">
-    <h3>{t.verified}</h3><p>{t.checked}</p>
-    <ul>{copy.changes.map(field => <li key={field}><strong>{t[field]}:</strong> {field === 'cover' ? (copy.tag.artwork ? t.artworkPresent : t.removed) : (copy.tag.values[field].join('; ') || t.removed)}</li>)}</ul>
+    <div className="receipt-head"><h3>{t.verified}</h3>
     {url && <a className="control secondary" href={url} download={`${file.name.replace(/\.mp3$/i, '')} - tagged.mp3`}>{t.download}</a>}
+    </div>
+    <p>{t.checked}</p>
+    <ul>{copy.changes.map(field => <li key={field}><strong>{t[field]}:</strong> {field === 'cover' ? (copy.tag.artwork ? t.artworkPresent : t.removed) : (copy.tag.values[field].join('; ') || t.removed)}</li>)}</ul>
   </section>;
 }
 
@@ -175,6 +177,8 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
           {cover?.kind === 'set' && <p>{t.setCover}</p>}{coverError && <p role="alert">{errorText(coverError)}</p>}</div>
         </details>
         {!!changeCount && <div className="pending"><span>{changeCount} {t.pending}</span><button className="quiet" type="button" onClick={undo} disabled={lockFields || readingCover}>{t.undo}</button></div>}
+    <div className="save-row"><button className="control primary" type="button" data-tool-primary data-jtbd-action aria-disabled={!ready} onClick={save}>{busy ? status : ready ? t.save : !rows.length || !editable ? t.waiting : t.needsEdit}</button></div>
+    {rows.map(row => row.copy && <Receipt key={row.id} file={row.file} copy={row.copy} t={t} />)}
       </section>
       {focused?.track && <section className="face" id="track-preview"><h3>{focused.file.name}</h3>
         <dl className="diff">{fields.map(field => {
@@ -185,7 +189,6 @@ export function Mp3Tool({ t, title, hint }: { t: UiStrings; title: string; hint?
         {focused.selected && focused.track.versions.includes('ID3v1') && fields.some(field => operations[field]) && <p className="supporting">{t.legacyEdits}</p>}
       </section>}
     </div>
-    <div className="save-row"><button className="control primary" type="button" data-tool-primary data-jtbd-action aria-disabled={!ready} onClick={save}>{busy ? status : ready ? t.save : !rows.length || !editable ? t.waiting : t.needsEdit}</button></div>
-    {rows.map(row => row.copy && <Receipt key={row.id} file={row.file} copy={row.copy} t={t} />)}
+
   </article>;
 }

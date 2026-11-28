@@ -20,7 +20,8 @@ a,.quiet{text-decoration:underline;text-underline-offset:4px}
 .masthead a,.site-footer a{display:inline-flex;align-items:center;min-height:44px}
 .brand{font-weight:600;gap:8px;text-decoration:none}
 .brand img,.brand svg{width:34px;height:34px;flex:none;object-fit:contain}
-.sign-in{margin-left:auto}
+.masthead nav{margin-left:auto}
+.availability{font-weight:600;color:var(--text-muted)}
 [aria-current=page]{font-weight:600}
 .site-footer{background:var(--surface-alt);margin-top:var(--space-section);padding-block:32px}
 .footer-layout{display:flex;align-items:flex-start;flex-wrap:wrap;gap:24px 56px}
@@ -107,3 +108,22 @@ summary{cursor:pointer;padding:8px 0}
 .plan-comparison caption{text-align:start;padding:8px}
 .plan-comparison :is(th,td){text-align:start;padding:8px;border-bottom:1px solid var(--text-muted);vertical-align:top}
 @media(max-width:650px){.plan-grid{grid-template-columns:minmax(0,1fr)}}
+
+@media (min-width: 800px) {
+  .home .editor-card { margin-inline: -32px; }
+  .editor-card .file-list { max-block-size: 112px; overflow: auto; }
+  .editor-card .edit-controls > details[open] { max-block-size: 176px; overflow: auto; padding: 4px; }
+  .editor-card .face { align-self: start; }
+  .editor-card .stage { align-items: start; }
+}
+
+.receipt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.receipt-head h3{margin:0}
+.receipt p,.receipt ul{margin-block:4px}
+
+.receipt ul{display:flex;flex-wrap:wrap;gap:4px 16px}
+.receipt li{min-width:0;overflow-wrap:anywhere}
+@media (min-width: 800px) {
+  .editor-card:has(.file-list) .drop{margin-top:16px;padding-block:12px}
+  .editor-card .edit-controls .save-row,.editor-card .edit-controls .receipt{margin-top:4px}
+}

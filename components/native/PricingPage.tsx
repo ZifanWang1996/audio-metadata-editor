@@ -1,18 +1,17 @@
 import type { NativeRouteProps } from './registry';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
-import { Copy } from './InnerCopy';
+import { Copy, renderCopy } from './InnerCopy';
 import { formatPrice, uiStringsFor } from '../../lib/ui-strings';
 import pricing from '../../lib/pricing.json';
 
-export default function PricingPage({ route, config, content }: NativeRouteProps) {
+export default function PricingPage({ config, content }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const usd = (value: number) => formatPrice(value, 'USD', config.language);
   const [free, monthly, yearly] = pricing.tiers;
   const saved = Math.round((1 - yearly.price_usd / (12 * monthly.price_usd)) * 100);
-  const cta = (id: string) => content.ctas?.find(c => c.product === id);
-  return <><SiteHeader config={config} currentPath={route.path} />
+  return <><SiteHeader config={config} />
     <main id="main" className="shell inner pricing">
-      <h1>{content.h1}</h1><p className="lead">{content.heroText}</p>
+      <h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p>
       {content.sections.map(s => <section id={s.id} key={s.id}>
         {s.id === 'plans' ? <>
           <h2>{s.title}</h2>
@@ -29,13 +28,12 @@ export default function PricingPage({ route, config, content }: NativeRouteProps
               </article>
               {[monthly, yearly].map(plan => {
                 const annual = plan.billing_period === 'year';
-                const action = cta(plan.id);
                 return <article className={`plan-card paid ${annual ? 'annual' : 'monthly'}`} key={plan.id}>
                   <div className="plan-name"><h3>{plan.name}</h3>{monthly.most_popular && <span>{t.recommendedPlan}</span>}</div>
                   <p className="plan-amount"><strong className="price">{usd(annual ? plan.price_usd / 12 : plan.intro_offer?.price_usd ?? plan.price_usd)}</strong>{!annual && plan.intro_offer && <del>{usd(plan.price_usd)}</del>}<span>{!annual && plan.intro_offer ? t.firstMonth : t.perMonth}</span></p>
                   <p>{annual ? t.annualCharge.replace('{price}', usd(plan.price_usd)).replace('{savings}', String(saved)) : t.monthlyCharge.replace('{price}', usd(plan.price_usd))}</p>
                   <ul>{plan.entitlements.map(e => <li key={e}>{e}</li>)}</ul>
-                  {action && <a className="control primary" href={`/api/pay/checkout?plan=${plan.id}`} data-shipsite-checkout data-product={plan.id}>{action.label}</a>}
+                  <p className="availability">{t.comingSoon}</p>
                 </article>;
               })}
             </div>

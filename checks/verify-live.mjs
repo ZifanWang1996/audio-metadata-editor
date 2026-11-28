@@ -109,10 +109,16 @@ try {
   assert.equal(await page.locator(diff).getByText('Removed', { exact: true }).count(), 2);
   await text(page.locator('.pending'), '2 pending changes');
   await save(page);
-  await download(page, mp3, 'album and cover removal', tags => {
+  const withoutAlbum = await download(page, mp3, 'album and cover removal', tags => {
     assert.equal(tags.album, undefined);
     assert.ok(!tags.picture?.length);
   });
+  const originalTrailer = mp3.subarray(-128);
+  assert.equal(originalTrailer.subarray(0, 3).toString(), 'TAG');
+  assert.ok(originalTrailer.subarray(63, 93).some(Boolean), 'source has a legacy album to remove');
+  const expectedTrailer = Buffer.from(originalTrailer);
+  expectedTrailer.fill(0, 63, 93);
+  assert.deepEqual(withoutAlbum.subarray(-128), expectedTrailer, 'clear only the ID3v1 album; preserve other legacy bytes');
   await page.getByRole('button', { name: 'Undo changes' }).click();
   assert.equal(await page.locator(primary).getAttribute('aria-disabled'), 'true');
   await text(page.locator('[data-receipt]'), 'Read-back verified');
@@ -125,8 +131,8 @@ try {
     makeFile('damaged.mp3', Buffer.from([0x49, 0x44, 0x33, 3, 0, 0, 0, 0, 32, 0])),
   ]);
   await text(page.locator('.file-list'), 'No recognized tags');
-  await text(page.locator('.file-list'), 'This file does not contain MP3 audio. Choose a playable MP3 instead.');
-  await text(page.locator('.file-list'), 'This MP3 may be damaged. Choose another copy of this track.');
+  await text(page.locator('.file-list'), 'File could not be read: This file does not contain MP3 audio. Choose a playable MP3 instead.');
+  await text(page.locator('.file-list'), 'File could not be read: This MP3 may be damaged. Choose another copy of this track.');
   await page.getByLabel('Choose replacement MP3: false.mp3').setInputFiles(makeFile('fixed.mp3', mp3));
   await page.getByRole('button', { name: 'fixed.mp3' }).press('Enter');
   await text(page.locator(diff), 'fixed.mp3');
