@@ -6,8 +6,9 @@ import { uiStringsFor } from '../../lib/ui-strings';
 
 const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
-  const pathname = normalizePath(usePathname() ?? '/');
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const routePath = usePathname();
+  const pathname = normalizePath(currentPath ?? routePath ?? '/');
   const t = uiStringsFor(config.language);
   return <><a className="skip" href="#main">{t.skip}</a>
     <header className="shell masthead">
