@@ -34,6 +34,7 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
                   <p>{annual ? t.annualCharge.replace('{price}', usd(plan.price_usd)).replace('{savings}', String(saved)) : t.monthlyCharge.replace('{price}', usd(plan.price_usd))}</p>
                   <ul>{plan.entitlements.map(e => <li key={e}>{e}</li>)}</ul>
                   <p className="availability">{t.comingSoon}</p>
+                  <p>When plans open, cancel before renewal to stop future charges. <a href="/terms/#billing">Cancellation and refunds</a></p>
                 </article>;
               })}
             </div>
