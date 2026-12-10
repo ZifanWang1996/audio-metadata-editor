@@ -110,11 +110,11 @@
     },
     {
       "question": "How do I stop the next charge?",
-      "answer": "Cancel before your next renewal. See [subscription terms](/terms/) for billing details."
+      "answer": "When paid plans become available, you can cancel anytime through [billing support](/contact/). Submit before your next renewal to stop future charges. You keep access until your paid period ends."
     },
     {
       "question": "Can I request a refund?",
-      "answer": "Yes. Use the [billing support form](/contact/) and include your receipt reference and the charge date so the payment can be located."
+      "answer": "We refund verified duplicate charges and payments for access we cannot deliver or restore. Send your receipt reference and charge date through [billing support](/contact/). Read the [subscription terms](/terms/#billing)."
     }
   ],
   "schema": {
@@ -153,7 +153,7 @@
             "name": "How do I stop the next charge?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel before your next renewal. See the subscription terms for billing details."
+              "text": "When paid plans become available, you can cancel anytime through billing support. Submit before your next renewal to stop future charges. You keep access until your paid period ends."
             }
           },
           {
@@ -161,7 +161,7 @@
             "name": "Can I request a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Use the billing support form and include your receipt reference and the charge date so the payment can be located."
+              "text": "We refund verified duplicate charges and payments for access we cannot deliver or restore. Send your receipt reference and charge date through billing support. Read the subscription terms."
             }
           }
         ]

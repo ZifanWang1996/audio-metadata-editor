@@ -8,7 +8,12 @@
     {
       "id": "terms",
       "title": "Terms",
-      "body": "By using Audio Metadata Editor you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+      "body": "By using Audio Metadata Editor you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use. See the billing terms below for future paid subscriptions."
+    },
+    {
+      "id": "billing",
+      "title": "Cancellation and refunds",
+      "body": "These terms apply when paid subscriptions become available. You may cancel anytime through [billing support](/contact/). Cancellation requests count from the time you submit them. Submit before your next renewal to stop future charges. Your paid access lasts until the end of the current billing period. We refund the extra amount for verified duplicate charges. If we cannot deliver or restore paid access, we refund the full affected payment. Include your receipt reference and charge date when requesting a refund. Cancellation or a change of mind alone does not qualify for a refund under this policy. Your rights under applicable law are unaffected."
     },
     {
       "id": "acceptable-use",
