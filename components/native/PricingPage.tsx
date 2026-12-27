@@ -26,7 +26,7 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
                 <ul>{free.entitlements.map(e => <li key={e}>{e}</li>)}</ul>
                 {content.ctas?.filter(c => c.href === '/' && !c.product && (c.action === undefined || c.action === 'link')).map(c => <a key={c.href} className="control secondary" href={c.href}>{c.label}</a>)}
               </article>
-              <article className="plan-card paid">
+              <article className="plan-card paid" data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-offer="organizer">
                 <div className="plan-name"><h3>{monthly.name}</h3></div>
                 {[monthly, yearly].map(plan => {
                   const annual = plan.billing_period === 'year';
