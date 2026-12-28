@@ -94,11 +94,11 @@
     },
     {
       "question": "How do I stop the next charge?",
-      "answer": "Once paid plans open, you can cancel at any time through our [billing support form](/contact/). Submit before your next renewal to stop future charges. You keep access until the end of the period you paid for. See [subscription terms](/terms/)."
+      "answer": "The free editor has no recurring charges. Paid plans are not yet available. For questions about a renewal or cancellation, [contact billing support](/contact/)."
     },
     {
       "question": "Can I request a refund?",
-      "answer": "We refund verified duplicate charges and payments for access we could not deliver or restore. Include your receipt reference and charge date in the [billing support form](/contact/)."
+      "answer": "For refund questions, [contact billing support](/contact/) with the charge date and receipt reference if available. Do not send card details. Your rights under applicable law are unaffected."
     }
   ],
   "schema": {
@@ -137,7 +137,7 @@
             "name": "How do I stop the next charge?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Once paid plans open, you can cancel at any time through our billing support form. Submit before your next renewal to stop future charges. You keep access until the end of the period you paid for. See subscription terms."
+              "text": "The free editor has no recurring charges. Paid plans are not yet available. For questions about a renewal or cancellation, contact billing support."
             }
           },
           {
@@ -145,7 +145,7 @@
             "name": "Can I request a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We refund verified duplicate charges and payments for access we could not deliver or restore. Include your receipt reference and charge date in the billing support form."
+              "text": "For refund questions, contact billing support with the charge date and receipt reference if available. Do not send card details. Your rights under applicable law are unaffected."
             }
           }
         ]

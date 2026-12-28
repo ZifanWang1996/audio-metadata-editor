@@ -10,6 +10,8 @@ export async function handleEvents(req,env){
  if(!data || !names.has(data.name)||!routes.has(data.path))return reply(400);
  // Never accept raw client properties: filenames, tags and user input stay local.
  const props=data.props?.format==='mp3'?{format:'mp3'}:{};
+ if(req.headers.get('x-shipsite-probe')==='1'||req.headers.has('x-shipsite-qa-visit')||
+    [1,true,'1','true'].includes(data.props?.probe))props.probe=1;
  const minute=Math.floor(Date.now()/60000);
  const who=(env.SHIPSITE_ENVIRONMENT!=='production' && req.headers.get('x-shipsite-qa-visit'))||req.headers.get('CF-Connecting-IP')||'-';
  const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
