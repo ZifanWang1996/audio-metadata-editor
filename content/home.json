@@ -1,0 +1,255 @@
+{
+  "title": "Audio Metadata Editor | Edit MP3 Tags Online Free",
+  "description": "Use Audio Metadata Editor to fix MP3 tags for free. Preview each track’s changes and download checked copies without uploading your music.",
+  "h1": "Audio Metadata Editor for MP3s",
+  "heroText": "Use Audio Metadata Editor to fix MP3 tags for free, with no account needed. Your music stays in your browser. Start with the tracks your player has split across albums.",
+  "ctas": [
+    {
+      "label": "Edit my MP3 tags",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Read your current tags",
+      "body": "Open your MP3s to see the information and cover art already stored in each track.",
+      "items": [
+        {
+          "title": "Ready to start",
+          "body": "Choose tracks from your device."
+        },
+        {
+          "title": "Reading files",
+          "body": "Reading tags and cover art. Keep this page open while your files are read."
+        },
+        {
+          "title": "File could not be read",
+          "body": "Try a playable copy of this track before making edits."
+        },
+        {
+          "title": "Tags ready",
+          "body": "Review the current values for each track before deciding what to change."
+        }
+      ]
+    },
+    {
+      "id": "how-tags-work",
+      "title": "What tags tell players",
+      "body": "Tags describe the recording inside the file. The [ID3 specification](https://mutagen-specs.readthedocs.io/en/latest/id3/id3v2.3.0.html) defines separate blocks for details such as the title and the release name (read November 28, 2026).",
+      "items": [
+        {
+          "title": "Track title",
+          "body": "Use the name of the song or movement. A title like ‘Opening Theme’ makes sense on its own; ‘01 Opening Theme.mp3’ is a file name intended for finding the file in a folder."
+        },
+        {
+          "title": "Artist",
+          "body": "Use the name you want to see credited beside the song. A guest appearance or a compilation can give you a good reason to leave different artist values on neighboring tracks."
+        },
+        {
+          "title": "Album",
+          "body": "Use the title of the release the track belongs to. A live release and a studio release may contain songs with identical names; their release titles help you tell those recordings apart."
+        },
+        {
+          "title": "Track number",
+          "body": "Use the track’s place in the release, not the position where the file happens to appear in your folder. That distinction matters when filenames sort alphabetically rather than in listening order."
+        },
+        {
+          "title": "Cover art",
+          "body": "The picture can be attached to the tag itself, as the [ID3 frame reference](https://mutagen-specs.readthedocs.io/en/latest/id3/id3v2.4.0-frames.html) documents (read November 28, 2026). An image in the same folder is a separate file."
+        }
+      ]
+    },
+    {
+      "id": "batch-preview",
+      "title": "Preview a batch edit",
+      "body": "Use the change preview to check the effect of your selected edits on each track before you download anything. Here is a worked example using fictional titles.",
+      "steps": [
+        {
+          "title": "Pick the tracks that belong together",
+          "body": "Suppose ‘Jetty Lights’ belongs to ‘Harbor Session’ and ‘Last Ferry’ is labeled ‘Harbor Sessions.’ Both came from the same release. Leave the version of ‘Last Ferry’ from a different release out of this batch."
+        },
+        {
+          "title": "Specify the shared correction",
+          "body": "Use ‘Harbor Session’ as the album for the selected tracks. The intended change is to the release name. The titles distinguish the two songs, and their positions in the release are already correct."
+        },
+        {
+          "title": "Read the proposed changes by track",
+          "body": "For ‘Last Ferry,’ the preview should show ‘Harbor Sessions’ changing to ‘Harbor Session.’ For ‘Jetty Lights,’ the album already matches. If you see a title change on either song, revisit the fields you chose to edit."
+        },
+        {
+          "title": "Check the artwork separately",
+          "body": "If the second track has the right picture and the first has the wrong one, check the artwork change on the first track on its own. A shared album name does not tell you whether two attached pictures match."
+        }
+      ]
+    },
+    {
+      "id": "export-and-limits",
+      "title": "Get a checked copy",
+      "body": "The editor reads back the written MP3 before offering the copy for download. It preserves the original files, the original audio bytes and the tag blocks you did not edit.",
+      "items": [
+        {
+          "title": "Copy ready to download",
+          "body": "Your checked copy is ready. Download it to review in your player."
+        },
+        {
+          "title": "Copy could not be verified",
+          "body": "No download is available for this track. Keep the source file and review the edit before trying again."
+        },
+        {
+          "title": "What changes on disk",
+          "body": "The full file can differ in size when the tag changes. Replacing a picture, for instance, can change how much space the tag takes. Size alone does not tell you whether the recording changed."
+        },
+        {
+          "title": "What you can bring",
+          "body": "Changing the file extension does not convert a recording to MP3. Tracks available only inside a streaming app are not local files you can open here."
+        },
+        {
+          "title": "What to keep",
+          "body": "A separate folder for reviewed exports makes it easier to find them during a larger cleanup, especially if you keep different versions of a release."
+        }
+      ]
+    },
+    {
+      "id": "player-check",
+      "title": "Check your player’s view",
+      "body": "Try the tagged copy in the player where you noticed the problem. That checks your listening setup rather than assuming every library displays a track the same way.",
+      "steps": [
+        {
+          "title": "Open the download directly",
+          "body": "Find the file you just downloaded and open it from its folder. Searching your existing library by title can take you back to the old entry, especially when the song name itself has not changed."
+        },
+        {
+          "title": "Look at the original symptom",
+          "body": "If a track was listed under the wrong release, look at the release name in the player’s track details. If the problem was playback order, look at the order with the library sorted by track position."
+        },
+        {
+          "title": "Refresh the library if needed",
+          "body": "If the track details look right when you open the file but the library list still shows the old details, check whether the player offers a rescan or requires you to import the download separately."
+        },
+        {
+          "title": "Compare only the intended files",
+          "body": "When the library lists both copies, inspect their folder paths before removing an entry. Removing the wrong listing can leave the library pointed at the old file even though you have already checked the new one."
+        }
+      ]
+    },
+    {
+      "id": "prepare-a-library",
+      "title": "Plan a library cleanup",
+      "body": "Set a labeling rule before opening a folder of mixed releases. The right rule depends on how you look for music, not on how much information you can fit in a field.",
+      "items": [
+        {
+          "title": "Compilation tracks",
+          "body": "Decide which release you want to browse under. If you want the compilation to stay together, use its release name rather than pasting each song’s original release into the album field."
+        },
+        {
+          "title": "Alternate recordings",
+          "body": "Keep studio, live and demo recordings distinct in the information you rely on to choose a version. If you cannot identify a recording confidently, leave the questionable value alone until you can check the source."
+        },
+        {
+          "title": "Multi-disc sets",
+          "body": "Use the booklet or your source listing to confirm which disc a recording came from before you assign its position. Matching track positions on different discs are not evidence that the files are duplicates."
+        },
+        {
+          "title": "Placeholder values",
+          "body": "Treat labels such as ‘Unknown’ or ‘Track 03’ as entries to review. Write down which ones you have confirmed so you can separate naming decisions from files that still need research."
+        },
+        {
+          "title": "A small first pass",
+          "body": "Start with a release you know well. Note how you recognize it in your library today, then use that same reference when reviewing it. That makes an accidental change easier for you to spot."
+        }
+      ]
+    },
+    {
+      "id": "repeat-work",
+      "title": "Reuse your cleanup rules",
+      "body": "For recurring work, [see Organizer pricing](/pricing/) once you know which corrections you want to reuse.",
+      "items": [
+        {
+          "title": "Save field operations",
+          "body": "With an authorized subscription, save a set of field operations under a name you will recognize next time. Applying that preset to another selection gives you proposed changes for each track in the new batch."
+        },
+        {
+          "title": "Check for missing fields",
+          "body": "With subscription authorization, choose the tag fields you require and see which of them are missing on each track. Use that list to decide what still needs attention before handing off a folder."
+        }
+      ]
+    },
+    {
+      "id": "site-details",
+      "title": "About this editor",
+      "body": "This is an independent site run by its owner. Read [who the editor is for](/about/) or see [how the site handles data](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can missing tags tell me which song I have?",
+      "answer": "No. A missing tag leaves you without that description; it does not identify the recording. Check a source you trust, such as the booklet for the disc you imported, before putting a name into an empty field."
+    },
+    {
+      "question": "Does a required-field check catch a typo?",
+      "answer": "No. A present value can still be wrong. For a spelling check, compare the value with the release listing you want to follow, particularly where two spellings would make it harder to find tracks together."
+    },
+    {
+      "question": "Should I put a guest performer in the title?",
+      "answer": "Use the convention you want to see when browsing. If you follow the release’s printed titles, check whether it prints the guest alongside the title or credits them elsewhere, then apply that choice to the songs where it belongs."
+    },
+    {
+      "question": "What if I already imported the same song twice?",
+      "answer": "Compare the entries before you delete either one. Matching titles do not show that the recordings match, and matching album names do not rule out a different take. Listen to a passage you recognize if you are unsure which file to keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Audio Metadata Editor",
+    "url": "https://site.example/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can missing tags tell me which song I have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A missing tag leaves you without that description; it does not identify the recording. Check a source you trust, such as the booklet for the disc you imported, before putting a name into an empty field."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a required-field check catch a typo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A present value can still be wrong. For a spelling check, compare the value with the release listing you want to follow, particularly where two spellings would make it harder to find tracks together."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I put a guest performer in the title?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the convention you want to see when browsing. If you follow the release’s printed titles, check whether it prints the guest alongside the title or credits them elsewhere, then apply that choice to the songs where it belongs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I already imported the same song twice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compare the entries before you delete either one. Matching titles do not show that the recordings match, and matching album names do not rule out a different take. Listen to a passage you recognize if you are unsure which file to keep."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

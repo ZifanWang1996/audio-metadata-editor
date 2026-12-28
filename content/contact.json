@@ -1,0 +1,51 @@
+{
+  "title": "Audio Metadata Editor | Contact",
+  "description": "Send the site owner a message about an MP3 edit, a feature request, billing, or privacy.",
+  "h1": "Contact",
+  "heroText": "Use the form to write to the site owner. Include an email address for a reply, but leave out passwords and card details.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "",
+      "items": [
+        {
+          "title": "An edit looks wrong",
+          "body": "Tell us which field you changed, what you expected, and what appeared in the preview or download. Include your browser and player if relevant, not the audio file."
+        },
+        {
+          "title": "A feature is missing",
+          "body": "Describe the job you’re trying to finish and what you have to do by hand."
+        },
+        {
+          "title": "Billing or privacy",
+          "body": "For a payment question, include the receipt reference and charge date. For a privacy request, say what information you want to access or remove."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Outside our scope",
+      "body": "We can help with edits made through the [MP3 tag editor](/), but cannot recover lost recordings or change track information in a streaming service."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}

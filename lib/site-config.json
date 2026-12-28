@@ -1,0 +1,889 @@
+{
+  "title": "Audio Metadata Editor",
+  "description": "Edit MP3 tags and cover art in your browser, preview changes across tracks, and download tagged copies without changing the originals.",
+  "brandName": "Audio Metadata Editor",
+  "domain": "audio-metadata-editor.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Audio Metadata Editor | Edit MP3 Tags Online Free",
+      "description": "Use Audio Metadata Editor to fix MP3 tags for free. Preview each track’s changes and download checked copies without uploading your music.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Editor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ceba4d328b4876ea2db4c6b6feb44f40549ccf8b25ab83a28e1e24fb51e42503",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Audio Metadata Editor Pricing",
+      "description": "Audio Metadata Editor pricing for occasional MP3 edits or recurring library work. Compare Free and Organizer before you subscribe.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "40bb065625263daf9404e1c925d25dab9f973b5b8283c347d61e802323997a94",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:efee881edee9d22569686ba51d7de0deef366fc731d661d5d5f6dfbdd5b7333b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Audio Metadata Editor",
+      "description": "See how Audio Metadata Editor prepares MP3 copies and what it leaves unchanged.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e28c2ffd08783b3e48879dc29127645663a2d64c228bdf5d918612afd1915884",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:05c9d4bd4bbfaab6b10538dddcede9899b8a05a5614bf81c14fef74384d0159c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Audio Metadata Editor Privacy",
+      "description": "See what stays on your device and what information is used for subscriptions and support.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "64f8382ec03bc1543e1eba7d9f0f10900c0571e07d829d0d5afcc858bf6230bc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d51ea208c34052aec7c1ad7ae40caf216f7c5d4e11b42c582b6357599319be50",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Audio Metadata Editor Terms and Billing",
+      "description": "Read the terms for editing MP3s and managing an Organizer subscription.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms and billing",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9f8ecfe2ecce01add8be57d681e81025c3073c484d3be3171116d975018cee9b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fd1fb681f1c8856453bc4ae1ee7da7ec4cd9a7ca0cc6ae61422aac79ab939039",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Audio Metadata Editor | Contact",
+      "description": "Send the site owner a message about an MP3 edit, a feature request, billing, or privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Audio Metadata Editor | Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7bc3f0980306fba56e15aa878012284dd62f91848ab77802d14f15b86e738c99",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d8e32b3a164dfa260559bfee68c9f272dc0834664480e4916698e9f6a8a2f9bf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Editor",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#e3ecab",
+    "surface": "#fafbf5",
+    "text": "#182b23",
+    "accent": "#22573f",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#e3ecab",
+      "surface": "#fafbf5",
+      "text": "#182b23",
+      "accent": "#22573f",
+      "secondary": "#526657",
+      "gradient": {
+        "angle": 150,
+        "from": "#ccda9e",
+        "to": "#a9bf8b"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Space Grotesk', sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Put your album back together",
+      "lede": "Fix album tags across selected MP3s and download checked copies without changing the originals."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "专辑合页，原值与拟写入值成对",
+              "source": "tool",
+              "capability": "edit"
+            },
+            {
+              "type": "group",
+              "variant": "折叠的复用与核查",
+              "children": [
+                {
+                  "type": "tool",
+                  "capability": "reuse"
+                },
+                {
+                  "type": "tool",
+                  "capability": "missing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "how-tags-work"
+        },
+        {
+          "type": "table",
+          "source": "batch-preview"
+        },
+        {
+          "type": "prose",
+          "source": "export-and-limits"
+        },
+        {
+          "type": "steps",
+          "source": "player-check"
+        },
+        {
+          "type": "prose",
+          "source": "prepare-a-library"
+        },
+        {
+          "type": "prose",
+          "source": "repeat-work"
+        },
+        {
+          "type": "prose",
+          "source": "site-details"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "ownership"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "billing-data"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "device"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "files"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "payment-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "variant": "working contact form and live delivery status",
+            "source": "message-details"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "edit",
+      "title": "Edit MP3 tags",
+      "jtbd": "Read tags and cover art from local MP3s, preview selected field and artwork changes per track, and download read-back-verified MP3 copies preserving unedited frames, original files and audio bytes.",
+      "inputs": [
+        {
+          "id": "tracks",
+          "kind": "file",
+          "label": "Choose MP3s",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "3–5 minute MP3 album tracks, 4–12 MB each"
+          }
+        },
+        {
+          "id": "album",
+          "kind": "text",
+          "label": "Album"
+        },
+        {
+          "id": "cover",
+          "kind": "file",
+          "label": "Replacement cover art",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "Square JPEG or PNG album cover, 300–1500 pixels"
+          }
+        }
+      ],
+      "output": {
+        "label": "Checked copies",
+        "description": "Per-track current and proposed tags, followed by a persistent read-back receipt and a downloadable MP3 only on a byte-preserving match."
+      },
+      "acceptance": [
+        {
+          "id": "album-copy",
+          "given": {
+            "album": "Room Sessions"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Room Sessions"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-receipt]",
+              "attr": "data-state",
+              "value": "verified",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-receipt]",
+              "contains": "Room Sessions"
+            },
+            {
+              "do": "download",
+              "target": "Download checked copy",
+              "minBytes": 216,
+              "type": "mp3"
+            }
+          ],
+          "files": {
+            "tracks": {
+              "name": "Room.mp3",
+              "mimeType": "audio/mpeg",
+              "base64": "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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUwIwCjMCRA4DAvgWUwT8KyMLaIQzTLf+s0qggZMKRCYjQDFM6j43gmTlc8NklwDFVJJ1ZFgi2u71LAzHzKsxwkxndrTOKZNDEVldjjldld3LlypdWRLSVkvOqo6EIa0kr2RTHcmxiklu+zIymNdipV2ezqjqhEazq5HZTCCUU7NsmMma3GxfrnivoP3axvwOLT/l3bcihf4pxxMwGMAPMDiAnDBkQU0wtoKwMaBIOTqNvp86TUhLMaQDIDv+RzYVzzUZsDTW4TME7TCgGi2a7HbdwwXVyx1OioNBSVDw90xo8QnHDGVhsQXs5tQfM459ixESh50DXPhxH/+7LEfIPTUWMCD/CmyvZBn4H+oNibWjBeIa5aKrq4fmpJ9bWTLLhtarq9Y0Om5lVLGM29018K7TD1OfQj1E/buRcvA3PoaOgunTHcvDTjkHcE0TrFnj9rr3VRsre7PZCrzxTw3i7ZUoQYp10PtVuUktZU90xBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTAMBlAeDAZgKkwIUEQMDgCFzCDxnQzgbIUM2lGUjB1Ads0uaNaHTt2Y+LhOWPQg2V7A0705rol0pCipWtVQSH9XuyC6pbuNbiZXomk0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ogzaYjJPLmJGQQs953TxxrQgwcz/7uMaVYGVzy490hqeDp2TWdjT5IN7z0B2TVsQUBawTI3VTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAFlRtJJIwBAApAoCYVQI8wAQEoMA1DrTBxnLswcMOjMBaBHjU4M08pNoBDeQcWkygEe+QX8GO1K/EnXrKouMDGc2+ZtvYZ6DkppRI7F6pf51qqUWXeporIHW2FF3v63Ke8xMTlz0PWrWjqMERAwDBigJUwmMCKMQmA1zJWQsY/K5eKPsvCUDJJALww6sHdMFFCMzASAmAwDwQtMA6BYQCAaDgAOqk9cocjcs7rd10XyDrNcZrWkGulx36ZAvozVta+zfu1tbu7OXcPaQ2pSB+Wie42hnCdsCOeMnLSyNRwidz+QJxR+kv/7ssR0Ag1onxFP7KbDbEGfAfYZ+MJIPAGt0sJ0OPYucocUyDAZonfhfkwordfTlmFk9iy+pMt7IwtPFYwZHeUc92gw4IDrU9bRcHnItpCkdKTTtShhByjbRK8wfaj6N3cM8YncNSzhHYtOTmWbRZqF0PPVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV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bQzlGJWnEB0hnElDTTTXSIOQ40fSFKMVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTAEAFswBoCuMBxBOzA9AnQwk0eJM8o57zO0x30wngKAOs2c3SzTfyWOJvk1mQQgkJ9upD8YALMrIReIPLVDuoIf+5UuEc0m0z8K5/+sjC5DmvXX7z/MuOXp26pn5mX/S5c6nlEn/8sh/r+b8bJ5IZGefKWVU20lMYMGUFUnBtJgMoQkxSwJkueZS16A8ZWEoYMDnA0jBKAO8wbEFSMLmCdzGjR5g6trtUOnHHTjGRgb849HcxTVEynZo0Iusy4PMwnBwuCw6GcqONHqQMfQlQtcc03Q04SCPEzM2rEJHSO0lY6+yH7pj6l/FNBmQXLVT//7ssR4A9IRfQQP8GbC+kDfgf6g2Wh0RcR0qZskYwmy6oeIdPI1YL8fK0Q6aXfV41Lx8tj7gZR3TWMYgdUW0c+ay0OEAZjKTdX5PgsmEhysgz5u2ohIKiTlFbqUGq9DTmt5uI7ZTGhix/S0w2jprMMIGwQKTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMALAVDAJQKswHoE0MEDCazCbh2w0AfkQM+qHYDCmQns7FaDdTSN+qE4dCDVxGCCOnw68Ul4mRXQnJgUjz2dJkH3Xc6IVkOjoh26DKui1otdirrRGexpUvozWMl70dE3MpHW1CIexXY6UrMraNS1mo98Z5esa5Gdz/YpL3+mxcz9ZRFnff5Nxj5XclL8ageN3/kjA6ANkwScD4MGsBZTC2wpoxnIgFOov+jzpHB70xikHoOKBWMPlEMuGRNG7eMxTsMKAdLZLCw9iUaLKw8mxjRQKrG1pOWpiAmdC9rTCC/Y+HNuRlfQYqKqzZPUa4WiLmP/7ssR4g9I5TwQP8KbK+EGfgf6g2GfgwxN3q5SYpcR1iJJaINQQmp1uTI2N6RamS1HD0IqxaCuIkyhiUZsw/gZDJNxCKqZkHRNHMUrTGbTrdHY2Zq2vyqH/0XMulbnorlpfFJdr8MIqeg+OlOJtErJVt5NZTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMAGAYTANgMAwJsFdME8CuDC7yFU0zb/vNLHISTDGgs4waMGfMEPA+wOQMIDmdDA2OWwCioGCxkCDkULhu2u71yNrVZdlssrV9R40lK6Sra/AyXP+zoiw/Y1elye35JVH8HDqEuDeUQZfWHsuW3bmX/OW1UznNz39R1/IFN+mxSrrZDIda7UXhcjvFQG2OwzfgPVl135kfk5j0iwa2KzKmBkgXxgfgG+YLeCiGE5BMpixY7IcjJzTHG7jkhipAOabohSYPoeZXqoaBTqZZGSYSgkgFZ1GcqO1pNos3AZT813FHDRGlJ52yCEm2Nt1nubLS9US9//7sMR6A9PlfQIP1GnKyEDfwf6g2PLnKGLFn0sUMuHuUqOXd0Zxm+9GQ8wwxY/rS5r9LqRqvZI5qSsYrdvwhNo1roO4STiDDJ3Sp2p5hUVkqJqB13vcXL5VsbS2sSbLqUS3v6UM7ZEth3qvDR1nsMkwtapMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAIC0YB+BemBSAqhgpoVaYYkQXGoQ/ZRp1RBIYZ6Finrs8cQgBx1mnLqkbCMAGKaSDT4ci9fDv6w1/5c1N1TpqT1gYuFbolpEpSzmvkHKNDvJ1iheXcqfl7GR/lx1OHpARSfR9fvJdTXJllB6RjL4veQvyz+pGkjHTMmN1/Iavu7/Y90sv/7Gs/8y1PcGNMtf8zmfEvseVB3bnMDIAwzA+QOYwWgFVMJnCgjFcB7047fxFOLMHfzFKwe42+AIwIQIy8U00Rmgy9MQwmBNB5nMWxSZ7aam4oGiQ3SVUwEo+rr7ijR8QrSoxBs1yJe6//uyxHaD0zn/Ag/wZ4rJQJ/B/qDZXaBquYGuLtaHXBj3E3NbTHcCqwkQ7ERJfjI+IuWmkbhHWRzxV1fcQMPdqkvqB/M7U9SiVLzFs7NbEMvG+kWtaS68zfD099FQk9aKy5D71LzNRyIPXDktCZqOi3M4xABMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqoLAKpgIwFsYFeCnmCuBTxhmpAOaoB7JmpDj/5hrgV4e30JxGDnGGocpsZr8zgIoJJuJD8YFDs7qqFqga17PNYLbqxqoh1SlyNXEXalNKC5XOqFZnR6IrstWmEj5lIyIZbog2i3KUpld71epfPQyMpL6MdLLUmepaFZWa72eZDRy61WSJZE/4ySj8uP1FUft91tPyFukAiAxQ2GYGWBjGB7Ad5gsILEYSwFQmKpkCRxfn2QcQuPqGKFBB4G1YdPczLUI0elszEMEwrBIvCzqW5Kxt9OTM1hV6heh0jGEo6Lm+lViFRJNtmg+ZyB9cjX//uyxHcD0z1/Ag/wpsrLQR/B/qDYSH8icqGlHrprrtU67jPtdLR+LKa71zERYH2ttd8TtJdIoxG1+FqqHaSxI9rrF47eKIMJ1VJxyw+jD2apWng2q5uuFyj5OPu5qiu8lqpCObQiaGpTqP7lW0SOkPKyRl1MQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUlATjATwLEwLgFGMFtCkTDVh9o1dnxGNVYH1DDewrE+BoDiEKOKt05FcDXBqMTgFHBx4ci9fDPmsNfv+al0BdvltRFbvTr/D1LtP6EOGUb5EWQm8/5/kWpHnTPZin2uUp8fMv920NWilHhHGZzKLntM++f09u+blgse/zAizXCT1UR7vrYKu4tCQXZvjWHlp5oNuPPjpggwK4CvMDTA1DBLAUEwgEJiMSMHWzeCeT83UIclMRNB5jWIHQKZRl0iJoHARliUBhIBqKTky7GqO6ZvrkJZiOptpYaFLq+ml0H8trO//uyxHED0tlpAg/wZ4qowKAB/qDZ8XXAgS9TFOssonntmcfcK1QsRXrH0O955uT7NnT4buFmKe+J2uX4WpvxqVdW1VDfT9RdWiRHd8VSsu0Rj7e3qqveahK6i09B03P7oy0NqX7SJqNoH/wlwks118NYyCRMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhGAkmArAVBgYIJ6YL0FBGG7j15rVHXOaxCPUmHMBUx8nPnEYicQchxvAmtTiYkACV7XIfjFJnhru9cy3X1Hn1ZK2hiJlaqXdbq5zI2JF0RaJUiHPV3Y21Co5KscpR2Qzom4xkiV1mmIbsVnRiKhEtQ15mTUjs76iuu7najOd3SVDMriw6zSZK5bXMV0iiqyIRdBi7b/PS4M7Qwvw4mItsGMCvAsDAzgN0wSUFMMH0CezEcR543VDtGNyRHajELggM6eODCC/Niwg4d9TXCdMTgpFFr0t7TXcVbQsYTxGvuhUQItV2nd//uyxHMD1AnFAg/wp4qSPKAB/iDZ2m9zv+taSOinaOJ94pp+12ul5jd7fluyZeYn6e+NpMTaZudfpHl5LqWhodq7qrsZVOsP3Gl7tLwZKXEdvFzEyOiFtmll/7nmOLgcnbdxV2d9JXFoZ/dPI7O/4S7Bs5oAAANOKSFAAjQBuYAAAVGBBATRABWmA5giJlOqZYZDcJ5GFUA4hgsAFIYDIBnGBYAURgVwEEYBMASQJRMTl8vOd6MtFQgCKrFvQhgoMMrHmIgndaqyDBm7gO2zFqk4tzZZR93uPv/B9xf8p+bhp1365qvcu+fb1Pvfj7cfnZy2faOaPaYd7W3LmFEA2JmAbBSZ/MZ5GKWaRpiTY8MYhiFbnygA1xgXgMGeBwGnmLFBbBhggI8YIqEjGBuALCephbAZCYiaFGmFGg+BgNYJaYfAQYEguZgQ2b4hcBQNMgi3HgHMIQDEAAG5StGlZzGpxJGNwAGDQaiomI0A4EHTaeZXlmaCB2ZplSDBAMXRCMGQ+MHQRMQhTTriUYlk6ZhguY3EcREQY+CAYLjOYGBmTCaYUiQYAg8YQgBPyCS079xAxdB8w3EUwJDQxWCwUDowoAUwODMLAWYKAOFwWYUYCgJAjqQ3D7/yScMPwrMFAjAQxmEAOGFIDGFALAkB0j3KLypIpUrwAIARTGe3jr+1CgVDBkH0kgEIZgADAQEBgcBRIB5guAKE5X4EAdI1M0GgIqslcghvV87cxhFLeVusFwNLRGCQDBcBiYEDAkAwMBIOBcuoPAsYDAE8KgqnWC5oHfZ6WItJfzlnvb12vT0lJe3unwbiLAoCQHVGCgHGAADA//uyxP+AEQSfE7XygC+WxeADP9AAELmJog4C0OqZwOABCUgYl8yJs6VLcWmqrQEy5ut1rMQpYCorFfedHUv58qa7f5Y5hT//////oPoGlr26EwBlwG9L0Ihp9orrKL4KKMFLtq2pxoof/////v1DUTZy6MgXM6TzMBgFxW5TTvR/J9Z2TEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqoAIWMlVmN8Y0ON32NfzOMEjfNSl1NZEnMxBLMIyEMgCbMoCnMpCPMXAJMNx2MlyeMixeMIQLMPBZPvA2SjHEL1IymMWZRJiApqrAmESZhYCNailUBQDBALXOgBRDJIMUBNZ6UEpZUuLD5e0wAy0K1YMS+LvF4oOVuLvIpMulbKVAVBZE4KpVSstis07TXpbNO05TvQ9fqxl/oejUapu7pbNV2Wstdd2W1IaprkNO0/0u3KXZd2/DLku7LbkNNaa9LZpynKh7OGXJcmXZ0tLS2eay+tTU1NTZbxyyy7vGrS//uyxG+D573yvl3cgAgAADSAAAAE2dymMxmzqVP8/16JP8/0uuwy7Lky6IuS5Luy2s7TlTsqf5/oel1rLLHGlpYzLbPMscaspjMZs6rVaXH9ZZd/GlpaXH8qam5Wpqa13Glpe1YzGZbZ/Kmx/LKmtDf6CgtMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+            },
+            "cover": {
+              "name": "Cover.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j2ioAAAAASUVORK5CYII="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Media, artwork and scanned values stay on your device."
+    },
+    {
+      "id": "reuse",
+      "title": "Saved field operations",
+      "jtbd": "Save named field operations as authorized presets and apply one to selected local MP3s to produce a per-track preview of changes for the next batch.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Preset name",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Preset preview",
+        "description": "Named operations and each selected track’s proposed value; requires an authorized Organizer session."
+      },
+      "acceptance": [
+        {
+          "id": "named-album",
+          "given": {
+            "name": "Room release"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Room.mp3"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Save field operations"
+            },
+            {
+              "do": "select",
+              "target": "[data-saved-presets]",
+              "value": "Room release"
+            },
+            {
+              "do": "click",
+              "target": "Apply to selected tracks"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-preset-preview]",
+              "contains": "Room Sessions"
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "edit",
+              "acceptanceId": "album-copy"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only confirmed operations and the preset name are stored after server authorization. Files are never sent."
+    },
+    {
+      "id": "missing",
+      "title": "Required fields",
+      "jtbd": "Check a selected local MP3 batch against the user's required tag fields and list the missing fields by track after subscription authorization.",
+      "inputs": [
+        {
+          "id": "required-field",
+          "kind": "select",
+          "label": "Required field",
+          "options": [
+            {
+              "value": "artist",
+              "label": "Artist"
+            },
+            {
+              "value": "title",
+              "label": "Track title"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Missing fields by track",
+        "description": "Names the selected file and each absent required field, after server entitlement and allowance checks."
+      },
+      "acceptance": [
+        {
+          "id": "absent-artist",
+          "given": {
+            "required-field": "artist"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Room.mp3"
+            },
+            {
+              "kind": "contains",
+              "value": "Artist"
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "edit",
+              "acceptanceId": "album-copy"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The server authorizes one check. Required fields are tested locally."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Read tags and cover art from local MP3s, preview selected field and artwork changes per track, and download read-back-verified MP3 copies preserving unedited frames, original files and audio bytes.",
+      "Save named field operations as authorized presets and apply one to selected local MP3s to produce a per-track preview of changes for the next batch.",
+      "Check a selected local MP3 batch against the user's required tag fields and list the missing fields by track after subscription authorization."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "648c86aa2b38a4056f3de4cbf3fca3a1d10ae89065b8ef17074ef07f17bf17a3",
+  "assetPlan": [
+    {
+      "path": "/images/album-insert.png",
+      "subject": "An unfolded album booklet",
+      "purpose": "",
+      "alt": "An open album booklet",
+      "source": "https://images.pexels.com/photos/5701205/pexels-photo-5701205.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-cd-5701205/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Shallow horizontal detail adjoining the picker, no simulated tag values"
+    },
+    {
+      "path": "/images/disc-case.png",
+      "subject": "CD in its case",
+      "purpose": "",
+      "alt": "Compact disc and case",
+      "source": "https://images.pexels.com/photos/93388/pexels-photo-93388.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-compact-disc-93388/",
+      "license": "pexels-license",
+      "attribution": "500photos.com via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-tags-work",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Close crop of case edges beside tag explanation"
+    },
+    {
+      "path": "/images/portable.png",
+      "subject": "Portable music player",
+      "purpose": "",
+      "alt": "Portable music player",
+      "source": "https://images.pexels.com/photos/3194469/pexels-photo-3194469.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-earphones-beside-orange-music-player-3194469/",
+      "license": "pexels-license",
+      "attribution": "Tom Swinnen via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "player-check",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small full-object plate beside checking steps; no simulated readings"
+    },
+    {
+      "path": "/images/disc-shelf.png",
+      "subject": "Collection of compact discs",
+      "purpose": "",
+      "alt": "Compact discs arranged on shelves",
+      "source": "https://images.pexels.com/photos/14466502/pexels-photo-14466502.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/cds-out-of-cases-14466502/",
+      "license": "pexels-license",
+      "attribution": "Arturo A via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "prepare-a-library",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide shelf detail with spines running across the reading measure"
+    },
+    {
+      "path": "/images/entities/save-named-field-operations-for-later.svg",
+      "subject": "Save named field operations for later",
+      "purpose": "",
+      "alt": "Save named field operations for later",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "save-named-field-operations-for-later",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apply-a-preset-and-preview-changes-per-track.svg",
+      "subject": "Apply a preset and preview changes per track",
+      "purpose": "",
+      "alt": "Apply a preset and preview changes per track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apply-a-preset-and-preview-changes-per-track",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/list-missing-required-fields-by-track.svg",
+      "subject": "List missing required fields by track",
+      "purpose": "",
+      "alt": "List missing required fields by track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "list-missing-required-fields-by-track",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#E3ECAB;--surface:#FAFBF5;--text:#182B23;--accent:#22573F;--secondary:#526657;--edge:clamp(16px,4vw,32px)}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--surface);font:17px/1.55 'Public Sans',sans-serif}.wrap{width:min(100%,1200px);margin-inline:auto;padding-inline:var(--edge)}h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;text-wrap:balance}h1{font-size:clamp(42px,5vw,72px)}h2{font-size:36px}h3{font-size:24px}p,li{max-width:72ch;text-wrap:pretty}button,.btn{min-height:48px;padding:8px 20px;border-radius:6px;font:inherit;cursor:pointer}.primary{background:var(--accent);color:white;border:0}.primary:hover{background:#17432e}.primary:active{background:#0c311f;transform:translateY(2px)}.primary[aria-disabled=true],button:disabled{background:#b7c8bb;color:#304c3c}:focus-visible{outline:3px solid #182b23;outline-offset:3px}.drop{border:2px dashed #526657}.drop.drag-over{border-style:solid;background:#e3ecab}input,select,textarea{font:inherit;accent-color:var(--accent)}input:not([type=checkbox]),select,textarea{max-width:100%;border:2px solid #526657;border-radius:4px;background:white;color:var(--text);padding:10px}button,input,select{transition:background-color 150ms,transform 150ms}input:hover,select:hover{outline:2px solid #22573f}small{font-size:14px}a{color:inherit;text-underline-offset:.16em}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "edit",
+      "reuse",
+      "missing"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/album-insert.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Editor",
+      "links": [
+        {
+          "label": "Editor",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "This is an independent site run by its owner.",
+  "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-80VPJT77PR"
+  },
+  "googleSiteVerification": "yAKX3a9-AJI4NzwjQCJj9V8bPyinwaLuGgYF3_6nGXw"
+}

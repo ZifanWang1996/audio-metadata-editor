@@ -1,0 +1,16 @@
+{
+  "name": "Audio Metadata Editor",
+  "short_name": "Audio Metadata Editor",
+  "description": "Edit MP3 tags and cover art in your browser, preview changes across tracks, and download tagged copies without changing the originals.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e3ecab",
+  "theme_color": "#e3ecab",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
