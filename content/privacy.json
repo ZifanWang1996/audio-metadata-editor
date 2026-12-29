@@ -18,7 +18,7 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "We count page views and editor actions on this site without tracking cookies or a persistent visitor ID. We keep event records for up to 90 days. Do Not Track and Global Privacy Control stop these counts. Google Analytics is separate and off by default. Use Google Analytics in the footer to allow, decline or withdraw consent on this browser. We save your choice in local storage. If you allow it, the live site sends Google a page view with a fixed page label and a temporary random identifier. Google also receives network information such as your IP address and browser type. We do not send audio, filenames, tags, the actual page URL or the referring address to Google. We do not use advertising features or automatic interaction tracking. Withdrawal stops future Google events, not those already sent. You can edit and download without opting in."
     },
     {
       "id": "non-affiliation",
