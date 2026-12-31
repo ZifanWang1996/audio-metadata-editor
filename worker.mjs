@@ -121,7 +121,9 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const { pathname } = new URL(request.url);
-    const response = pathname === "/api/_site/events" ? await handleEvents(request, env) : pathname === "/api/_site/contact" ? await handleContact(request, env) : pathname.startsWith('/api/auth/') ? await auth(request, env) : pathname === '/api/pay/plan' ? await plan(request, env) : pathname === '/api/pay/checkout' ? unavailable(request, 'payment_not_connected', 'Checkout is not connected yet', 'No payment has been taken. You can still edit tags and download verified MP3 copies without an account.') : pathname === '/api/pay/portal' ? unavailable(request, 'portal_not_connected', 'Billing portal unavailable', 'Contact billing support with the charge date and receipt reference to request cancellation. Do not include card details.') : organizerPath(pathname) ? await handleOrganizer(request, env) : await env.ASSETS.fetch(request);
+    const response = pathname === '/api/pay/status' && env.SHIPSITE_ENVIRONMENT === 'preview'
+      ? previewPaymentStatus(request, env)
+      : pathname === "/api/_site/events" ? await handleEvents(request, env) : pathname === "/api/_site/contact" ? await handleContact(request, env) : pathname.startsWith('/api/auth/') ? await auth(request, env) : pathname === '/api/pay/plan' ? await plan(request, env) : pathname === '/api/pay/checkout' ? unavailable(request, 'payment_not_connected', 'Checkout is not connected yet', 'No payment has been taken. You can still edit tags and download verified MP3 copies without an account.') : pathname === '/api/pay/portal' ? unavailable(request, 'portal_not_connected', 'Billing portal unavailable', 'Contact billing support with the charge date and receipt reference to request cancellation. Do not include card details.') : organizerPath(pathname) ? await handleOrganizer(request, env) : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -171,4 +173,19 @@ async function plan(request, env) {
  const plans = Object.fromEntries(pricing.tiers.map(t => [t.id,{limits:t.limits,entitlements:t.entitlements}]));
  const id = active?.plan_id || 'free';
  return json({plan:id,limits:plans[id]?.limits,plans});
+}
+
+// Credential presence is distinct from an approved, usable checkout.
+function previewPaymentStatus(request, env) {
+  const headers = { 'Cache-Control': 'no-store' };
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
+  }
+  return Response.json({
+    project: env.SHIPSITE_PROJECT_ID,
+    mode: 'test',
+    keysBound: Boolean(env.PAYMENT_TEST_MERCHANT_ID?.trim() && env.PAYMENT_TEST_PRIVATE_KEY?.trim()),
+    ready: false,
+    products: [],
+  }, { headers });
 }

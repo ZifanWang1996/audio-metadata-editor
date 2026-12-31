@@ -39,6 +39,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_644c1c8b-321"
 NEXT_PUBLIC_SITE_URL = "https://prj-644c1c8b-321-audio-metadata.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
