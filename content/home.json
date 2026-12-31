@@ -64,23 +64,23 @@
     {
       "id": "batch-preview",
       "title": "Preview a batch edit",
-      "body": "Use the change preview to check the effect of your selected edits on each track before you download anything. Here is a worked example using fictional titles.",
+      "body": "Try an album-only edit on come-up-for-air.mp3 before you edit a batch. For your own files, select only tracks that should share the new album name.",
       "steps": [
         {
-          "title": "Pick the tracks that belong together",
-          "body": "Suppose ‘Jetty Lights’ belongs to ‘Harbor Session’ and ‘Last Ferry’ is labeled ‘Harbor Sessions.’ Both came from the same release. Leave the version of ‘Last Ferry’ from a different release out of this batch."
+          "title": "Clear both example changes",
+          "body": "Choose “Try an example edit” and wait for two pending changes. The example sets an album and replaces the cover. Click “Undo changes” to clear both edits and keep the track loaded."
         },
         {
-          "title": "Specify the shared correction",
-          "body": "Use ‘Harbor Session’ as the album for the selected tracks. The intended change is to the release name. The titles distinguish the two songs, and their positions in the release are already correct."
+          "title": "Change only Album",
+          "body": "Enter “Air Sessions” in Album. Leave the other fields and artwork alone. Check the preview for one change: Album goes from “ccMixter” to “Air Sessions”. Cover artwork should show “Missing” and “Kept”."
         },
         {
-          "title": "Read the proposed changes by track",
-          "body": "For ‘Last Ferry,’ the preview should show ‘Harbor Sessions’ changing to ‘Harbor Session.’ For ‘Jetty Lights,’ the album already matches. If you see a title change on either song, revisit the fields you chose to edit."
+          "title": "Save the copy separately",
+          "body": "Click “Save tagged copies”, then “Download checked copy”. Keep come-up-for-air - tagged.mp3 separate from the original. If the album is wrong, reopen the original you kept and export again. The editor can’t restore an overwritten file."
         },
         {
-          "title": "Check the artwork separately",
-          "body": "If the second track has the right picture and the first has the wrong one, check the artwork change on the first track on its own. A shared album name does not tell you whether two attached pictures match."
+          "title": "Compare the original and the download",
+          "body": "We read the downloaded MP3 independently. Its album was “Air Sessions” instead of “ccMixter”. Both files listed SackJo22 as the artist and “Come Up For Air (ft. Alex, Anchor Mejans, Snowflake, Magic Moon)” as the title. Neither had embedded artwork. All 8,579 audio frames matched byte for byte."
         }
       ]
     },

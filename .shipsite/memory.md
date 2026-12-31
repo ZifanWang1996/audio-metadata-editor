@@ -32,6 +32,7 @@ _(none yet)_
 - 2026-11-28 · The album-copy acceptance sample must wait until Save tagged copies is enabled after the tag preview loads. — why: The sample clicks during asynchronous MP3 reading; waiting for readiness passes every original assertion, and enabling Save earlier would bypass the preview. (from run_7894bd8f-c39)
 
 ## Lessons
+- 2026-12-28 · 站主本机回归基准（ver_bd8ec0b2-3b5，非平台质检回执）：普通及 GPC 模式均可修改 MP3 专辑名并下载，25076 字节音频帧校验一致；触控同意、撤回、重开维持拒绝均通过。 (from dijiang:turn_2e4bde65815c4ba99b57)
 - 2026-12-27 · Keep Room.mp3 acceptance input a real tagless MP3 between 1024 and 32768 bytes. — why: Link replaces smaller uploads with WAV; format rejection kept export disabled. The 25077-byte tone passes local tool checks. (from run_59638641-0cb)
 - 2026-11-29 · Verify Organizer in two states: no purchase or account entry points while disconnected, real checkout preserving the selected interval when connected; free MP3 export stays accountless in both. — why: Hard-coded Coming soon removed the buyer path, while unconditional commerce links exposed unavailable routes. (from run_633b1503-529)
 - 2026-11-28 · 手机选曲框紧跟标题，长导语放在选择键后。 — why: 390×844 实测原稿的选择键顶边在 497px，超过屏幕中点；成品须测到 320px 以内。 (from run_f7f4d07f-b59-design)
