@@ -312,6 +312,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // a two-level breadcrumb back to it. All fields come from config/content —
   // the template invents nothing site-specific.
   const isHome = normalizeRoutePath(route.path) === "/";
+  const verification = (config as SiteConfig & { googleSiteVerification?: unknown }).googleSiteVerification;
   const homeUrl = absoluteSiteUrl("/");
   const organizationSchema = isHome ? {
     "@context": "https://schema.org",
@@ -380,6 +381,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
         <link rel="canonical" href={canonical} />
+        {isHome && typeof verification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(verification)
+          ? <meta name="google-site-verification" content={verification} /> : null}
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -84,7 +84,7 @@ function AnalyticsSettings({config}: {config: SiteConfig}) {
         const fields = new URLSearchParams({v:'2', tid:id, cid:visit.client, en:'page_view', dt:page, 'ep.page_id':page, npa:'1', ads_data_redaction:'1'});
         void fetch(`https://www.google-analytics.com/g/collect?${fields}`, {
           method:'GET', mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
-          redirect:'error', cache:'no-store', signal:visit.controller.signal,
+          redirect:'follow', cache:'no-store', signal:visit.controller.signal,
         }).catch(() => {});
       } catch { stopGoogle(); }
     }

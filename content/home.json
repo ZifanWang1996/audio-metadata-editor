@@ -113,8 +113,8 @@
     },
     {
       "id": "player-check",
-      "title": "Check your player’s view",
-      "body": "Try the tagged copy in the player where you noticed the problem. That checks your listening setup rather than assuming every library displays a track the same way.",
+      "title": "Why is my music player still showing the old MP3 tags?",
+      "body": "Open the downloaded copy directly from your Downloads folder, then check it in the editor. If the saved title is correct there but the library still shows the old one, compare the two file paths before changing the tags again. Your player may still be reading the original.",
       "steps": [
         {
           "title": "Open the download directly",
